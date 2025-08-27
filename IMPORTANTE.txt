@@ -1,0 +1,76 @@
+* A principal mudança foi a migração de um site (.html) para uma Aplicação de Página Única (SPA)
+
+* Dentro do src temos assets, componentes, data, e o inutilizado (eu nn vi mais utilidade, mas nn quis apagar)
+
+* assets -> imagens, arquivo do react e o supabaseClient (super importante) se quiser mudar ele de lugar sinta-se livre
+
+* componentes -> todas as "funcionalidades" do codigo, como o carrinho, detalhes do produto, formulário, etc.
+
+* data -> apenas os itens da loja *imagens repetidas e textos repetidos* NECESSÁRIO MUDAR
+
+* também temos o app.jsx (arquivo mais importante que organiza toda a aplicação)
+
+* main.jsx (o ponto de entrada que "injeta" a aplicação React no HTML)
+
+* index.css (arquivo de estilos global)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+COISAS QUE O PROFESSOR PEDIU:
+
+Componentes ReactJS:
+
+Onde: Toda a aplicação foi dividida em componentes. Os principais são App.jsx (orquestrador), Header.jsx (cabeçalho), CardItem.jsx (card do produto), ShoppingCart.jsx (carrinho lateral), ContactForm.jsx (formulário).
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Gerencia de estado entre Componentes:
+
+Onde: A lógica está centralizada no App.jsx. Foi usado o hook useState para criar e gerenciar o estado do carrinho (itensDoCarrinho), a visibilidade dos modais (carrinhoAberto, formularioAberto) e o produto selecionado (produtoSelecionado). Esses estados e as funções para modificá-los são passados como "props" para os componentes filhos.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Regexp :
+
+Onde: No arquivo ContactForm.jsx, dentro da função handleSubmit. Criamos uma expressão regular (const emailRegex = /^\S+@\S+\.\S+$/;) para validar o formato do e-mail antes de permitir o envio da mensagem.
+
+EU SÓ USEI ESSA VEZ O REGEXP
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Back-end com DBaaS (Supabase):
+
+Onde: A conexão é estabelecida no arquivo supabaseClient.js. No painel do Supabase, foram criadas duas tabelas: mensagens (para o formulário de contato) e pedidos (para as compras finalizadas).
+
+A primeira tabela é "mensagens", e nela temos id, created_at (timestamptz), nome (text), email (text) e mensagem (text)
+
+A segunda tabela é "pedidos", onde temos id, created_at (timestamptz), nome cliente (text), telefone (text), endereço (text), itens (jsonb), forma pagamento (text) e total (numeric)
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Requisição Assíncrona:
+
+Onde: Temos duas requisições assíncronas principais:
+
+No ContactForm.jsx, a função handleSubmit usa await supabase.from('mensagens').insert(...) para salvar a mensagem do usuário no banco de dados.
+
+No App.jsx, a função handleFinalizarCompra usa await supabase.from('pedidos').insert(...) para salvar o conteúdo do carrinho como um novo pedido.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Guia de Funcionalidades e Onde Encontrá-las
+Lógica do Carrinho de Compras:
+
+"Cérebro": Toda a lógica (adicionar, remover, aumentar/diminuir quantidade) está no App.jsx através das funções handle....
+
+Persistência: O carrinho é salvo no localStorage do navegador para não ser perdido ao recarregar a página. Essa lógica está no useEffect dentro do App.jsx.
+
+Visualização: O componente ShoppingCart.jsx recebe os dados e as funções do App.jsx para exibir os itens e permitir a interação.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Modais (Detalhes, Contato e Carrinho):
+
+Controle: A visibilidade de todos os modais e do carrinho lateral é controlada por variáveis de estado (carrinhoAberto, formularioAberto, etc.) no App.jsx.
+
+Renderização: Eles são exibidos na tela usando "renderização condicional" no final do arquivo App.jsx.
