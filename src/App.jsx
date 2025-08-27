@@ -7,7 +7,7 @@ import ProductDetailModal from './components/ProductDetailModal';
 import CheckoutModal from './components/CheckoutModal';
 import { supabase } from './assets/supabaseClient';
 import './index.css';
-import { catalogoCompleto } from './data/ItensLoja';
+import { catalogoCompleto } from './data/itensLoja';
 
 const carregarCarrinhoDoLocalStorage = () => {
   const carrinhoSalvo = localStorage.getItem('carrinho');
